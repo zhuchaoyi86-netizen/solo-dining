@@ -1,0 +1,12 @@
+.DS_Store
+.idea/
+.env*
+*.log
+*.sql
+!database/demo.sql
+output/
+uploads/*
+!uploads/recipes/
+!uploads/maps/
+!uploads/restaurants/
+*.zip

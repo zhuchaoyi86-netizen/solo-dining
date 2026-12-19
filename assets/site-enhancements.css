@@ -1,0 +1,171 @@
+:root {
+    --warm-paper: #fffaf4;
+    --warm-card: rgba(255, 255, 255, 0.92);
+    --warm-ink: #39271d;
+    --warm-muted: #806f62;
+    --caramel: #c97735;
+    --caramel-deep: #9f5623;
+    --apricot: #f4c38d;
+    --cream: #f8ead8;
+    --soft-shadow: 0 16px 45px rgba(113, 69, 35, 0.10);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--warm-ink);
+    background:
+        radial-gradient(circle at 8% 8%, rgba(244, 195, 141, 0.18), transparent 28rem),
+        radial-gradient(circle at 92% 24%, rgba(225, 155, 104, 0.12), transparent 26rem),
+        var(--warm-paper);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+
+.navbar,
+.navbar-custom {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.restaurant-card,
+.recipe-card,
+.card-cute,
+.detail-card,
+.filter-panel,
+.stat-card,
+.checkin-card {
+    background: var(--warm-card);
+    box-shadow: var(--soft-shadow);
+    border-color: rgba(186, 128, 79, 0.16) !important;
+}
+
+.restaurant-card,
+.recipe-card,
+.card-cute {
+    transform: translateY(0);
+    transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.restaurant-card:hover,
+.recipe-card:hover,
+.card-cute:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 52px rgba(113, 69, 35, 0.16);
+    border-color: rgba(201, 119, 53, 0.32) !important;
+}
+
+.restaurant-card img,
+.recipe-card img,
+.card-cute img,
+.detail-card img {
+    transition: transform 520ms cubic-bezier(.2, .7, .2, 1), filter 300ms ease;
+}
+
+.restaurant-card:hover img,
+.recipe-card:hover img,
+.card-cute:hover img {
+    filter: saturate(1.06) contrast(1.02);
+}
+
+.btn,
+button,
+.more-link {
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn:hover,
+button:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active,
+button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-primary-cute,
+.btn-cute-yellow {
+    box-shadow: 0 8px 18px rgba(201, 119, 53, 0.20);
+}
+
+.site-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 520ms ease, transform 520ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.site-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.warm-page-heading {
+    position: relative;
+    padding: 26px 30px;
+    overflow: hidden;
+    border: 1px solid rgba(201, 119, 53, 0.16);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: var(--soft-shadow);
+}
+
+.warm-page-heading::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: -60px;
+    top: -80px;
+    border-radius: 50%;
+    background: rgba(244, 195, 141, 0.26);
+}
+
+.image-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--warm-muted);
+    background: var(--cream);
+}
+
+@media (max-width: 767px) {
+    .warm-page-heading {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .restaurant-card:hover,
+    .recipe-card:hover,
+    .card-cute:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .site-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
