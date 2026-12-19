@@ -1,5 +1,9 @@
 # 一人食地图 · 北京餐厅与菜品检索
 
+[在线体验一人食地图](https://zhuchaoyi86-netizen.github.io/solo-dining/) · [浏览个人作品集](https://zhuchaoyi86-netizen.github.io/) · [静态版源码](https://github.com/zhuchaoyi86-netizen/solo-dining/tree/gh-pages)
+
+在线版支持搜索、预算筛选、随机选店、菜品和位置查看，收藏仅保存在当前浏览器。下方截图和安装步骤对应 main 分支的 PHP 完整版，注册、评价与后台管理需要本地运行。
+
 一个人吃饭时，餐厅是否有合适的分量和相对独立的座位？这个课程小组项目将门店、菜品和个人评价放在同一条浏览路径中。使用 PHP、PDO 和 MariaDB，演示数据包含 **24 家餐厅、50 道菜品**。
 
 ![一人食地图首页](docs/home.png)
