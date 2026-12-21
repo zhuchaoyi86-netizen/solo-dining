@@ -7,6 +7,8 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $projectDirectory = dirname(__DIR__);
 $outputDirectory = $projectDirectory . '/uploads/recipes';
 
+// Optionally use an external sheet directory without copying the originals into the repository.
+$sourceDirectory = $argv[1] ?? $outputDirectory . '/sheets';
 $sheets = [
     ['file' => 'recipes-01-10.png', 'start' => 1, 'columns' => 5, 'rows' => 2],
     ['file' => 'recipes-11-20.png', 'start' => 11, 'columns' => 5, 'rows' => 2],
@@ -17,7 +19,7 @@ $sheets = [
 ];
 
 foreach ($sheets as $sheet) {
-    $sourcePath = $outputDirectory . '/sheets/' . $sheet['file'];
+    $sourcePath = $sourceDirectory . '/' . $sheet['file'];
     $source = imagecreatefrompng($sourcePath);
     if ($source === false) {
         throw new RuntimeException("无法读取图集：{$sourcePath}");
@@ -32,25 +34,19 @@ foreach ($sheets as $sheet) {
         for ($column = 0; $column < $sheet['columns']; $column++) {
             $index = $row * $sheet['columns'] + $column;
             $pid = $sheet['start'] + $index;
-            $sourceX = (int)round($column * $cellWidth) + 4;
-            $sourceY = (int)round($row * $cellHeight) + 4;
-            $cropWidth = (int)round($cellWidth) - 8;
-            $cropHeight = (int)round($cellHeight) - 8;
-
-            $destination = imagecreatetruecolor(800, 560);
-            imagecopyresampled(
-                $destination,
-                $source,
-                0,
-                0,
-                $sourceX,
-                $sourceY,
-                800,
-                560,
-                $cropWidth,
-                $cropHeight
-            );
-
+            // Trim the sheet gutters. Keep the native pixel dimensions and aspect ratio.
+            $inset = $sheet['start'] === 41 ? 15 : 11;
+            $sourceX = (int)round($column * $cellWidth) + $inset;
+            $sourceY = (int)round($row * $cellHeight) + $inset;
+            $cropWidth = (int)round(($column + 1) * $cellWidth) - $inset - $sourceX;
+            $cropHeight = (int)round(($row + 1) * $cellHeight) - $inset - $sourceY;
+            $destination = imagecrop($source, [
+                'x' => $sourceX, 'y' => $sourceY,
+                'width' => $cropWidth, 'height' => $cropHeight,
+            ]);
+            if ($destination === false) {
+                throw new RuntimeException("无法裁切菜品 {$pid}");
+            }
             $outputPath = $outputDirectory . "/recipe-{$pid}.jpg";
             imagejpeg($destination, $outputPath, 90);
             imagedestroy($destination);
