@@ -8,19 +8,35 @@ try {
 } catch { $("notice").hidden = false; }
 for (const type of new Set(places.map(p => p.cat))) $("cat").add(new Option(type,type));
 const photo = d => "img/recipes/recipe-" + d.id + ".jpg";
+for(const value of [30,40,60,1000]){
+ const b=document.createElement("button");
+ b.value=value;
+ b.innerHTML=(value===1000?"不限":"≤ ¥"+value)+' <span></span><i></i>';
+ b.onclick=()=>{$("cost").value=value;render()};
+ $("budgets").append(b);
+}
 function render(){
   const q = $("query").value.trim().toLowerCase();
   const sort = $("sort").value;
-  matches = places.filter(p => (!onlySaved || saved.has(p.id)) &&
-    (!$("cat").value || p.cat === $("cat").value) && p.price <= +$("cost").value &&
+  const available = places.filter(p => (!onlySaved || saved.has(p.id)) &&
+    (!$("cat").value || p.cat === $("cat").value) &&
     [p.name,p.addr,p.cat,...p.tags,...p.menu.map(d=>d.name)].join(" ").toLowerCase().includes(q));
+  const prices=available.map(p=>p.price).sort((a,b)=>a-b), n=prices.length;
+  $("mid").textContent=n?"人均中位数 ¥"+(prices[Math.floor(n/2)]+prices[Math.floor((n-1)/2)])/2:"未找到匹配餐厅";
+  for(const b of $("budgets").children){
+    const count=prices.filter(price=>price<=+b.value).length;
+    b.querySelector("i").style.setProperty("--scale",count/(n||1));
+    b.querySelector("span").textContent=count+" 家";
+    b.setAttribute("aria-pressed",b.value===$("cost").value);
+  }
+  matches=available.filter(p=>p.price<=+$("cost").value);
   matches.sort((a,b)=>sort==="score"?b.score-a.score:a[sort]-b[sort]);
   $("saved").setAttribute("aria-pressed", onlySaved);
   $("saved").querySelector("i").textContent = saved.size;
   $("total").textContent = (onlySaved?"我的收藏":"餐厅") + " · " + matches.length;
   $("pick").disabled = !matches.length;
   $("list").innerHTML = matches.map(p=>`
-    <article><button data-open="${p.id}"><img loading="lazy" src="${photo(p.menu[0])}" alt="${p.menu[0].name}">
+    <article><button data-open="${p.id}"><img loading="lazy" decoding="async" src="${photo(p.menu[0])}" alt="${p.menu[0].name}">
     <div class="info"><div class="row"><b>${p.name}</b><strong>★ ${p.score.toFixed(1)}</strong></div>
     <p>${p.cat} · 人均 ¥${p.price}</p><span class="muted">${p.addr}</span></div></button>
     <button class="heart" aria-label="收藏 ${p.name}" aria-pressed="${saved.has(p.id)}" data-save="${p.id}">${saved.has(p.id)?"♥":"♡"}</button></article>`).join("") ||

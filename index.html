@@ -2,16 +2,17 @@
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一人食地图 · 北京海淀</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=26">
 <header><b><span>麵</span> 一人食地图</b><nav><a href="https://zhuchaoyi86-netizen.github.io/">作品集</a><button id="saved" aria-pressed="false">♡ 收藏 <i>0</i></button></nav></header>
 <main>
 <section><small>北京　/　海淀区</small><h1>今天，一个人吃什么？</h1>
 <div class="search"><input id="query" type="search" aria-label="搜索餐厅、菜品或地点" placeholder="搜餐厅、菜品、街道或标签"><button id="pick">随机选一家</button></div></section>
 <div class="filters"><select id="cat" aria-label="餐厅类型"><option value="">全部类型</option></select><select id="cost" aria-label="人均预算"><option value="1000">不限预算</option><option value="30">人均 ≤ 30 元</option><option value="40">人均 ≤ 40 元</option><option value="60">人均 ≤ 60 元</option></select><select id="sort" aria-label="排序"><option value="id">默认排序</option><option value="score">评分优先</option><option value="price">低价优先</option></select><button id="reset">重置</button></div>
+<div class="cost-chart" aria-label="各预算内可选餐厅" role="group"><div><b>预算内有几家？</b><span id="mid"></span></div><div id="budgets"></div></div>
 <div class="line"><h2 id="total" aria-live="polite"></h2><span>课程演示 · 图片及价格仅供示意</span></div>
 <p id="notice" role="status" hidden>浏览器无法保存收藏，本次变动只在当前页有效。</p>
 <div id="list"></div>
 <footer>收藏保存在本浏览器。餐厅、菜品和位置来自课程样本，请以实际信息为准。<a href="https://github.com/zhuchaoyi86-netizen/solo-dining">查看 PHP 项目 ↗</a></footer>
 </main>
 <dialog aria-labelledby="title"><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog>
-<script src="data.js"></script><script src="app.js"></script></html>
+<script src="data.js"></script><script src="app.js?v=26"></script></html>

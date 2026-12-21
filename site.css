@@ -2,3 +2,26 @@
 section{background:linear-gradient(90deg,#f9e6cb 35%,transparent 78%),url(img/recipes/recipe-6.jpg) right 52%/63% auto no-repeat #f9e6cb;border-radius:26px;padding:44px 5%}small{letter-spacing:.12em;color:#97401c;font-weight:bold}h1{font-size:clamp(25px,4vw,46px);letter-spacing:-.04em;line-height:1.3;margin:12px 0 26px}.search{background:white;border-radius:32px;padding:6px;max-width:475px;gap:0}.search input{flex:1}#pick:hover{background:#96310f}.filters{justify-content:start;margin:26px 0 16px}.filters button{background:transparent;color:#904524}.line{margin-bottom:14px}.line span,footer,.muted{color:#796c60;font-size:13px}h2,h3,p{margin:0}h2{font-size:20px}#list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}article{position:relative;min-width:0}article>button:first-child{display:block;padding:0;width:100%;text-align:left;overflow:hidden;box-shadow:0 3px 14px #5d2f0b0b;border-radius:18px;height:100%}article img{width:100%;aspect-ratio:1.85;object-fit:cover;display:block}article .info{padding:16px 18px 19px}.heart,#close{width:39px;height:39px;padding:0;font-size:24px;line-height:1;color:#ae3815;box-shadow:0 2px 9px #55220022;position:absolute;right:12px;top:12px}.row b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row strong{color:#b64019;flex:none}.info p{margin:5px 0}.muted{display:block}footer{padding:36px 0;flex-wrap:wrap}dialog{border:none;padding:26px;border-radius:22px;color:inherit;width:min(540px,94vw);max-height:88dvh}dialog::backdrop{background:#24181088}dialog h2{padding-right:30px;margin-bottom:8px}dialog h3{margin:22px 0 10px}dialog .row{justify-content:start;margin:12px 0}dialog img{width:88px;border-radius:10px}dialog .map{width:100%;max-height:260px;object-fit:contain;background:#f7f6f3}dialog .row strong{margin-left:auto}dialog a{color:#a33717}#close{position:sticky;float:right;top:0}#empty{grid-column:1/-1;padding:42px;text-align:center;background:white;border-radius:20px}
 @media(max-width:850px){#list{grid-template-columns:repeat(2,1fr)}section{background-size:100% 100%,75% auto}}
 @media(max-width:620px){header{height:68px}header b{font-size:17px}nav{gap:9px;font-size:13px}#saved{padding:7px 11px}section{padding:28px 14px 18px;background:linear-gradient(90deg,#fae5cc 18%,#fae5cce8 52%,#fae5cc44),url(img/recipes/recipe-6.jpg) center/cover}#list{grid-template-columns:1fr;gap:18px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px;font-size:12px}.filters>*{padding:9px 4px}.line span{font-size:11px}.line h2{font-size:16px}.search{font-size:13px}.search input,#pick{padding:9px}dialog{padding:18px}dialog img{width:68px}}
+
+.cost-chart,#budgets,.cost-chart>div:first-child{display:flex;align-items:center;gap:12px}
+.cost-chart{padding:16px 20px;border-radius:18px;background:#fff;border:1px solid #e8dfd7;margin:18px 0 25px;gap:5%}
+.cost-chart>div:first-child{align-items:start;flex-direction:column;gap:2px}
+#mid{font-size:13px;color:#695748}
+#budgets{flex:1;gap:10px}
+#budgets button{flex:1;font-size:14px;padding:10px 14px;text-align:left;border-radius:12px;background:#faf5ef;color:#60301c}
+#budgets button:is([aria-pressed=true],:hover){background:#fde6d6;color:#902807}
+#budgets span{float:right}
+#budgets i,#budgets i:after{display:block;border-radius:7px;height:6px}
+#budgets i{background:#e5d7ce;margin-top:8px}
+#budgets i:after{content:'';background:#b64019;transform-origin:left;transform:scaleX(var(--scale));transition:transform .4s}
+button,a,select{touch-action:manipulation}
+:focus-visible{outline:3px solid #903316;outline-offset:3px}
+@media(max-width:850px){.cost-chart{display:block;padding:12px}.cost-chart>div:first-child{flex-direction:row;justify-content:space-between;align-items:center;margin-bottom:10px}#budgets{gap:5px}#budgets button{font-size:12px;padding:8px 3px;text-align:center}#budgets span{display:block;float:none;font-weight:bold}#budgets i{margin:5px 4px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes dishEnter{from{opacity:0;transform:translateY(10px)}}
+#list article{animation:dishEnter .38s ease-out backwards}
+#list article:nth-child(2){animation-delay:.06s}#list article:nth-child(3){animation-delay:.12s}
+#list article{transition:transform .3s}
+@media(hover:hover){#list article:hover{transform:translateY(-4px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
