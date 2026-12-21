@@ -7,7 +7,7 @@ try {
   if (Array.isArray(ids)) saved = new Set(places.filter(p => ids.includes(p.id)).map(p => p.id));
 } catch { $("notice").hidden = false; }
 for (const type of new Set(places.map(p => p.cat))) $("cat").add(new Option(type,type));
-const photo = d => "img/recipes/recipe-" + d.id + ".jpg";
+const photo = d => "img/recipes/recipe-" + d.id + ".jpg?v=27";
 for(const value of [30,40,60,1000]){
  const b=document.createElement("button");
  b.value=value;
