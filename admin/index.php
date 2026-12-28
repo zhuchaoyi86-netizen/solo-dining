@@ -15,10 +15,10 @@ $total_restaurants = $stmt->fetchColumn();
 $stmt = $pdo->query("SELECT COUNT(*) FROM user WHERE status = 1");
 $total_users = $stmt->fetchColumn();
 
-$stmt = $pdo->query("SELECT COUNT(*) FROM review");
+$stmt = $pdo->query("SELECT COUNT(*) FROM review WHERE score IS NOT NULL");
 $total_reviews = $stmt->fetchColumn();
 
-$stmt = $pdo->query("SELECT COUNT(*) FROM review WHERE audit_status = 0");
+$stmt = $pdo->query("SELECT COUNT(*) FROM review WHERE score IS NOT NULL AND audit_status = 0");
 $pending_reviews = $stmt->fetchColumn();
 
 $stmt = $pdo->query("SELECT COUNT(*) FROM review WHERE is_collect = 1");

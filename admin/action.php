@@ -53,7 +53,7 @@ switch ($action) {
     case 'approve_review':
         $id = intval($_GET['id'] ?? 0);
         if ($id) {
-            $stmt = $pdo->prepare("UPDATE review SET audit_status = 1 WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE review SET audit_status = 1 WHERE id = ? AND score IS NOT NULL AND audit_status=0");
             $stmt->execute([$id]);
         }
         header('Location: index.php?page=reviews');
@@ -62,7 +62,7 @@ switch ($action) {
     case 'reject_review':
         $id = intval($_GET['id'] ?? 0);
         if ($id) {
-            $stmt = $pdo->prepare("UPDATE review SET audit_status = 2 WHERE id = ?");
+            $stmt = $pdo->prepare("UPDATE review SET audit_status = 2 WHERE id = ? AND score IS NOT NULL AND audit_status=0");
             $stmt->execute([$id]);
         }
         header('Location: index.php?page=reviews');

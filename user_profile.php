@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // 统计数据
-$stmt2 = $pdo->prepare("SELECT COUNT(*) as total FROM review WHERE uid = ?");
+$stmt2 = $pdo->prepare("SELECT COUNT(*) as total FROM review WHERE uid = ? AND score IS NOT NULL");
 $stmt2->execute([$uid]);
 $stats = $stmt2->fetch();
 

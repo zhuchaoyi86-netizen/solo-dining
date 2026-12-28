@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/review_fields.php';
 require_once 'config.php';
 
 $rid = isset($_GET['rid']) ? intval($_GET['rid']) : 0;
@@ -23,7 +24,7 @@ $stmt2->execute([$rid]);
 $recipes = $stmt2->fetchAll();
 
 // 获取评价
-$stmt3 = $pdo->prepare("SELECT r.*, u.nickname FROM review r JOIN user u ON r.uid = u.uid WHERE r.rid = ? AND r.audit_status = 1 ORDER BY r.create_time DESC LIMIT 10");
+$stmt3 = $pdo->prepare("SELECT r.*, u.nickname FROM review r JOIN user u ON r.uid = u.uid WHERE r.rid = ? AND r.score IS NOT NULL AND r.audit_status = 1 ORDER BY r.create_time DESC LIMIT 10");
 $stmt3->execute([$rid]);
 $reviews = $stmt3->fetchAll();
 
@@ -473,17 +474,24 @@ $amapNavigationUrl = 'https://uri.amap.com/marker?position='
                     <span class="item"><i class="bi bi-coin"></i> <?= htmlspecialchars($restaurant['description'] ?? '') ?></span>
                 </div>
 
-                <!-- 五维评分（模拟数据） -->
+                <!-- 五维评分（已审核） -->
                 <div style="margin-top: 16px;">
                     <h6 class="fw-bold mb-2" style="color:#2d1e12;">📊 五维评分</h6>
                     <?php
-                    $dimensions = [
-                        ['私密性', 85],
-                        ['服务打扰程度', 90],
-                        ['菜品分量', 78],
-                        ['店内氛围', 88],
-                        ['单人性价比', 92]
-                    ];
+                    $summary = $pdo->prepare("SELECT COUNT(*) AS n, AVG(privacy_score) AS privacy,
+                        AVG(service_score) AS service, AVG(portion_score) AS `portion`,
+                        AVG(atmosphere_score) AS atmosphere, AVG(value_score) AS value_avg
+                        FROM review WHERE rid=? AND audit_status=1 AND score IS NOT NULL");
+                    $summary->execute([$rid]);
+                    $mean = $summary->fetch();
+                    $dimensions = [];
+                    if ($mean['n']) {
+                        echo '<small>已通过审核的评价共 '.(int)$mean['n'].' 条 · 店铺卡片为课程样本评分</small>';
+                        foreach (DIMENSIONS as $field=>$label) {
+                            $v = $mean[$field==='value'?'value_avg':$field];
+                            if ($v !== null) $dimensions[] = [$label, $v*20];
+                        }
+                    } else echo '<small>暂无通过审核的分项评分</small>';
                     foreach($dimensions as $dim):
                     ?>
                     <div class="score-bar-wrap">
@@ -543,13 +551,13 @@ $amapNavigationUrl = 'https://uri.amap.com/marker?position='
                 <?php foreach($reviews as $review): ?>
                 <div class="review-item">
                     <div class="d-flex gap-3">
-                        <div class="avatar"><?= substr(htmlspecialchars($review['nickname'] ?? 'U'), 0, 1) ?></div>
+                        <div class="avatar"><?= mb_substr(htmlspecialchars($review['nickname'] ?? 'U'), 0, 1) ?></div>
                         <div>
                             <div class="fw-bold"><?= htmlspecialchars($review['nickname'] ?? '用户') ?>
                                 <span class="stars"><?= str_repeat('★', $review['score'] ?? 0) ?></span>
                             </div>
                             <div class="text-muted small"><?= date('Y-m-d', strtotime($review['create_time'] ?? 'now')) ?></div>
-                            <p class="mb-0 mt-1"><?= nl2br(htmlspecialchars($review['content'] ?? '')) ?></p>
+                            <?= rating_line($review) ?><p class="mb-0 mt-1"><?= nl2br(htmlspecialchars($review['content'] ?? '')) ?></p>
                         </div>
                     </div>
                 </div>

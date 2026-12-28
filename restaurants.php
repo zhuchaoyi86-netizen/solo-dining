@@ -10,8 +10,9 @@ $conditions = ["status = 1"];
 $params = [];
 
 if ($keyword) {
-    $conditions[] = "r_name LIKE ?";
-    $params[] = "%$keyword%";
+    $conditions[] = "(r_name LIKE ? OR category LIKE ? OR address LIKE ? OR tags LIKE ?
+        OR EXISTS (SELECT 1 FROM recipe WHERE recipe.rid=restaurant.rid AND food_name LIKE ?))";
+    $params = array_fill(0, 5, "%$keyword%");
 }
 if ($city) {
     $conditions[] = "address LIKE ?";
@@ -381,7 +382,7 @@ $total = count($restaurants);
                     <option value="广州">广州</option>
                     <option value="深圳">深圳</option>
                 </select>
-                <input type="search" placeholder="搜店名、菜系..." id="searchInput" value="<?= htmlspecialchars($keyword) ?>" />
+                <input type="search" placeholder="搜店名、菜品、标签或地址" id="searchInput" value="<?= htmlspecialchars($keyword) ?>" />
                 <button onclick="doSearch()"><i class="bi bi-search"></i></button>
             </div>
             <div class="d-flex ms-2 gap-2">
@@ -417,7 +418,7 @@ $total = count($restaurants);
             </div>
             <div class="col-md-4 col-sm-6">
                 <label class="filter-label"><i class="bi bi-search"></i> 关键词</label>
-                <input type="text" name="keyword" class="form-control" placeholder="搜店名、菜系..." value="<?= htmlspecialchars($_GET['keyword'] ?? '') ?>" />
+                <input type="text" name="keyword" class="form-control" placeholder="搜店名、菜品、标签或地址" value="<?= htmlspecialchars($_GET['keyword'] ?? '') ?>" />
             </div>
             <div class="col-md-2 col-sm-4">
                 <label class="filter-label">&nbsp;</label>

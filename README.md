@@ -2,7 +2,7 @@
 
 [在线体验一人食地图](https://zhuchaoyi86-netizen.github.io/solo-dining/) · [浏览个人作品集](https://zhuchaoyi86-netizen.github.io/) · [静态版源码](https://github.com/zhuchaoyi86-netizen/solo-dining/tree/gh-pages)
 
-在线版支持搜索、预算筛选、随机选店、菜品和位置查看，收藏仅保存在当前浏览器。下方截图和安装步骤对应 main 分支的 PHP 完整版，注册、评价与后台管理需要本地运行。
+[需求、页面与验收](DESIGN.md) · 在线版可按标签和预算选店、查看菜品、随机选店、收藏、打卡、写评价与模拟审核。个人记录只存在当前浏览器。下方保留 PHP 版首页截图，真实账号和数据库审核需按本文在本地运行。
 
 一个人吃饭时，餐厅是否有合适的分量和相对独立的座位？这个课程小组项目将门店、菜品和个人评价放在同一条浏览路径中。使用 PHP、PDO 和 MariaDB，演示数据包含 **24 家餐厅、50 道菜品**。
 
@@ -18,7 +18,7 @@
 
 ## 本地运行
 
-已在 PHP 8.2 与 XAMPP 自带的 MariaDB 下测试。需要 pdo_mysql 扩展。请先建一个**空的** UTF-8 数据库 solo_dining，准备具有该库建表和读写权限的本地用户。以下命令在仓库根目录用 Bash 执行，用户名按实际情况调整。
+已在 PHP 8.2 与 XAMPP 自带的 MariaDB 下测试。需要 pdo_mysql 和 mbstring 扩展。请先建一个**空的** UTF-8 数据库 solo_dining，准备具有该库建表和读写权限的本地用户。以下命令在仓库根目录用 Bash 执行，用户名按实际情况调整。
 
 ```bash
 export DB_HOST=127.0.0.1 DB_PORT=3306 DB_NAME=solo_dining DB_USER=solo_app

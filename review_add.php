@@ -32,32 +32,28 @@ $existing = $stmt->fetch();
 $message = '';
 $error = '';
 
-// 处理提交
+require_once __DIR__.'/review_fields.php';
+$values = ['score'=>4,'privacy'=>4,'service'=>4,'portion'=>3,'atmosphere'=>4,'value'=>4];
+$content = $existing['content'] ?? '';
+foreach ($values as $field=>$fallback) {
+    $col = $field === 'score' ? $field : $field.'_score';
+    $values[$field] = !empty($existing['score']) ? (int)$existing[$col] : $fallback;
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $score = intval($_POST['score'] ?? 0);
-    $content = trim($_POST['content'] ?? '');
-    $privacy = intval($_POST['privacy'] ?? 4);
-    $service = intval($_POST['service'] ?? 4);
-    $portion = intval($_POST['portion'] ?? 3);
-    $atmosphere = intval($_POST['atmosphere'] ?? 4);
-    $value = intval($_POST['value'] ?? 4);
-
-    if (empty($content) || strlen($content) < 10) {
-        $error = '评价内容至少10个字';
-    } elseif ($score < 1 || $score > 5) {
-        $error = '请选择评分';
-    } else {
-        if ($existing) {
-            // 更新评价
-            $stmt = $pdo->prepare("UPDATE review SET score = ?, content = ?, audit_status = 0 WHERE uid = ? AND rid = ?");
-            $stmt->execute([$score, $content, $uid, $rid]);
-            $message = '评价已更新，等待审核';
-        } else {
-            // 新增评价
-            $stmt = $pdo->prepare("INSERT INTO review (uid, rid, score, content, audit_status) VALUES (?, ?, ?, ?, 0)");
-            $stmt->execute([$uid, $rid, $score, $content]);
-            $message = '评价已提交，等待审核';
-        }
+    $content = trim((string)($_POST['content'] ?? ''));
+    foreach ($values as $field=>$fallback) {
+        $v = filter_var($_POST[$field] ?? null, FILTER_VALIDATE_INT);
+        if ($v === false || $v < 1 || $v > 5) $error = '每项评分须为 1 至 5 星';
+        else $values[$field] = $v;
+    }
+    if (mb_strlen($content) < 10 || mb_strlen($content) > 500) $error = '评价内容需为 10 至 500 字';
+    if (!$error) {
+        $params = [...array_values($values), $content, $uid, $rid];
+        $sql = $existing
+          ? "UPDATE review SET score=?, privacy_score=?, service_score=?, portion_score=?, atmosphere_score=?, value_score=?, content=?, audit_status=0, create_time=NOW() WHERE uid=? AND rid=?"
+          : "INSERT INTO review(score,privacy_score,service_score,portion_score,atmosphere_score,value_score,content,uid,rid) VALUES (?,?,?,?,?,?,?,?,?)";
+        $pdo->prepare($sql)->execute($params);
+        $message = '评价已提交，等待审核';
     }
 }
 ?>
@@ -257,74 +253,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if(!$message): ?>
         <form method="POST">
             <div class="row g-3 mt-2">
-                <!-- 综合评分 -->
-                <div class="col-12">
-                    <label class="fw-bold">综合评分 <span class="text-danger">*</span></label>
-                    <select name="score" class="form-select" required>
-                        <option value="5">★★★★★ (5星 - 非常满意)</option>
-                        <option value="4" selected>★★★★☆ (4星 - 满意)</option>
-                        <option value="3">★★★☆☆ (3星 - 一般)</option>
-                        <option value="2">★★☆☆☆ (2星 - 不满意)</option>
-                        <option value="1">★☆☆☆☆ (1星 - 非常不满意)</option>
-                    </select>
-                </div>
-
-                <!-- 五维打分 -->
+                <?php foreach (['score'=>'综合评分'] + DIMENSIONS as $field=>$label): ?>
                 <div class="col-md-6">
-                    <label>私密性</label>
-                    <select name="privacy" class="form-select">
-                        <option value="5">★★★★★</option>
-                        <option value="4" selected>★★★★☆</option>
-                        <option value="3">★★★☆☆</option>
-                        <option value="2">★★☆☆☆</option>
-                        <option value="1">★☆☆☆☆</option>
-                    </select>
+                  <label for="<?= $field ?>"><?= $label ?></label>
+                  <select id="<?= $field ?>" name="<?= $field ?>" class="form-select" required>
+                  <?php for ($n=5;$n>=1;$n--): ?>
+                    <option value="<?= $n ?>" <?= $values[$field]===$n?'selected':'' ?>><?= str_repeat('★',$n) ?> (<?= $n ?> 星)</option>
+                  <?php endfor ?>
+                  </select>
                 </div>
-                <div class="col-md-6">
-                    <label>服务打扰程度</label>
-                    <select name="service" class="form-select">
-                        <option value="5">★★★★★</option>
-                        <option value="4" selected>★★★★☆</option>
-                        <option value="3">★★★☆☆</option>
-                        <option value="2">★★☆☆☆</option>
-                        <option value="1">★☆☆☆☆</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label>菜品分量</label>
-                    <select name="portion" class="form-select">
-                        <option value="5">★★★★★</option>
-                        <option value="4">★★★★☆</option>
-                        <option value="3" selected>★★★☆☆</option>
-                        <option value="2">★★☆☆☆</option>
-                        <option value="1">★☆☆☆☆</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label>店内氛围</label>
-                    <select name="atmosphere" class="form-select">
-                        <option value="5">★★★★★</option>
-                        <option value="4" selected>★★★★☆</option>
-                        <option value="3">★★★☆☆</option>
-                        <option value="2">★★☆☆☆</option>
-                        <option value="1">★☆☆☆☆</option>
-                    </select>
-                </div>
-                <div class="col-12">
-                    <label>单人性价比</label>
-                    <select name="value" class="form-select">
-                        <option value="5">★★★★★</option>
-                        <option value="4" selected>★★★★☆</option>
-                        <option value="3">★★★☆☆</option>
-                        <option value="2">★★☆☆☆</option>
-                        <option value="1">★☆☆☆☆</option>
-                    </select>
+                <?php endforeach ?>
+                <div>
                 </div>
 
                 <!-- 文字评价 -->
                 <div class="col-12">
                     <label>文字评价 <span class="text-danger">*</span></label>
-                    <textarea name="content" class="form-control" rows="5" placeholder="分享你的一人食体验吧（10~500字）..." required><?= htmlspecialchars($existing['content'] ?? '') ?></textarea>
+                    <textarea name="content" class="form-control" rows="5" placeholder="分享你的一人食体验吧（10~500字）..." required><?= htmlspecialchars($content) ?></textarea>
                     <div class="text-muted small mt-1">10~500字，必填</div>
                 </div>
 

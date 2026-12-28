@@ -29,7 +29,7 @@ $users = $stmt->fetchAll();
 // 统计每个用户的评价数
 $review_counts = [];
 foreach ($users as $u) {
-    $stmt2 = $pdo->prepare("SELECT COUNT(*) FROM review WHERE uid = ?");
+    $stmt2 = $pdo->prepare("SELECT COUNT(*) FROM review WHERE uid = ? AND score IS NOT NULL");
     $stmt2->execute([$u['uid']]);
     $review_counts[$u['uid']] = $stmt2->fetchColumn();
 }

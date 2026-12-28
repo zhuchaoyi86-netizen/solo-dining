@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/review_fields.php';
 require_once 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -10,17 +11,17 @@ $uid = $_SESSION['user_id'];
 
 // 获取我的评价
 $stmt = $pdo->prepare("
-    SELECT r.*, re.score, re.content, re.audit_status, re.create_time as review_time
+    SELECT r.*, re.privacy_score,re.service_score,re.portion_score,re.atmosphere_score,re.value_score,re.score, re.content, re.audit_status, re.create_time as review_time
     FROM review re
     JOIN restaurant r ON re.rid = r.rid
-    WHERE re.uid = ?
+    WHERE re.score IS NOT NULL AND re.uid = ?
     ORDER BY re.create_time DESC
 ");
 $stmt->execute([$uid]);
 $reviews = $stmt->fetchAll();
 
 // 统计数据
-$stmt2 = $pdo->prepare("SELECT COUNT(*) as total FROM review WHERE uid = ?");
+$stmt2 = $pdo->prepare("SELECT COUNT(*) as total FROM review WHERE uid = ? AND score IS NOT NULL");
 $stmt2->execute([$uid]);
 $stats = $stmt2->fetch();
 
@@ -450,7 +451,7 @@ $checkin_count = $stmt4->fetch();
                             <span class="stars"><?= str_repeat('★', $item['score'] ?? 0) ?></span>
                             <span class="status <?= $status['class'] ?>"><?= $status['text'] ?></span>
                         </div>
-                        <div class="review-content"><?= nl2br(htmlspecialchars(mb_substr($item['content'] ?? '', 0, 100))) ?><?= mb_strlen($item['content'] ?? '') > 100 ? '...' : '' ?></div>
+                        <div class="review-content"><?= rating_line($item) ?><?= nl2br(htmlspecialchars(mb_substr($item['content'] ?? '', 0, 100))) ?><?= mb_strlen($item['content'] ?? '') > 100 ? '...' : '' ?></div>
                         <div class="review-meta"><?= date('Y-m-d', strtotime($item['review_time'] ?? 'now')) ?></div>
                         <div class="review-actions">
                             <a href="restaurant_detail.php?rid=<?= $item['rid'] ?>" class="btn-sm-cute">查看门店</a>

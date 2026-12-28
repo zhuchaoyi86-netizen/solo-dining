@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/../review_fields.php';
 // 评价审核 - 被 index.php 包含
 if (!isset($pdo)) {
     session_start();
@@ -16,7 +17,7 @@ if ($status === 'pending') {
     $sql = "SELECT r.*, u.nickname, rt.r_name FROM review r
             JOIN user u ON r.uid = u.uid
             JOIN restaurant rt ON r.rid = rt.rid
-            WHERE r.audit_status = 0
+            WHERE r.score IS NOT NULL AND r.audit_status = 0
             ORDER BY r.create_time DESC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
@@ -28,7 +29,7 @@ if ($status === 'pending') {
     $sql = "SELECT r.*, u.nickname, rt.r_name FROM review r
             JOIN user u ON r.uid = u.uid
             JOIN restaurant rt ON r.rid = rt.rid
-            WHERE r.audit_status != 0
+            WHERE r.score IS NOT NULL AND r.audit_status != 0
             ORDER BY r.create_time DESC LIMIT 20";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
@@ -39,7 +40,7 @@ if ($status === 'pending') {
 }
 
 // 统计待审核数量
-$stmt2 = $pdo->query("SELECT COUNT(*) FROM review WHERE audit_status = 0");
+$stmt2 = $pdo->query("SELECT COUNT(*) FROM review WHERE score IS NOT NULL AND audit_status = 0");
 $pending_count = $stmt2->fetchColumn();
 ?>
 <div class="section-header">
@@ -82,7 +83,7 @@ $pending_count = $stmt2->fetchColumn();
                 <td>
                     <span style="color:#f5b342;"><?= str_repeat('★', $r['score'] ?? 0) ?></span>
                 </td>
-                <td style="max-width:200px;"><?= htmlspecialchars(mb_substr($r['content'] ?? '', 0, 30)) ?>...</td>
+                <td style="max-width:200px;"><?= rating_line($r) ?><?= htmlspecialchars(mb_substr($r['content'] ?? '', 0, 30)) ?>...</td>
                 <td><?= date('Y-m-d', strtotime($r['create_time'] ?? 'now')) ?></td>
                 <td><span class="badge-status <?= $s['class'] ?>"><?= $s['text'] ?></span></td>
                 <td>
