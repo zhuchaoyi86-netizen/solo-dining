@@ -25,3 +25,18 @@ button,a,select{touch-action:manipulation}
 @media(hover:hover){#list article:hover{transform:translateY(-4px)}}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:#fffaf4;color:#402717}
+header b{color:#ce7126}header b span,#pick,#find,.visit button,#rating button{background:#d07b2f;color:white}
+section{background:linear-gradient(115deg,#fff3e6,#f6dfc9);text-align:center;border-radius:24px;padding:36px 5%}
+section h1{margin:6px 0 10px;font-size:clamp(26px,4vw,46px)}section h1 span{color:#d27927}
+section p{color:#8b6247;font-size:14px}.search{margin:22px auto 0;max-width:610px;box-shadow:0 6px 20px #b5783422}
+#find{padding-inline:24px}#tags,.tools,.visit{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+#tags button,.tools button,#mine,.entry button{font-size:14px;border:1px solid #efdfd0}
+#tags button:before{content:"◆";font-size:10px;color:#d58132;margin-right:6px}
+.tools{justify-content:flex-start;margin:10px 0}.filters{margin:12px 0}
+#total{scroll-margin-top:20px}#total:before{content:"♥";background:#f9e6cf;color:#ca712e;padding:6px 9px;border-radius:10px;margin-right:10px}
+.labels{font-size:13px;color:#a45422}.entry,.dish{width:100%;text-align:left;border-top:1px solid #eedfcf;padding:15px 0;border-radius:0;overflow-wrap:anywhere}
+.dish,.stars label{display:flex;gap:12px;align-items:center}.dish img{border-radius:12px}.stars{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stars label{justify-content:space-between;font-size:13px}.stars select{padding:7px}
+textarea{display:block;width:100%;margin:15px 0;min-height:90px;padding:10px;border:1px solid #e9d4bc;border-radius:10px;font:inherit}
+#detail{overflow-wrap:anywhere}.visit{justify-content:start}.visit button[aria-pressed=true]{color:#713512}
+@media(max-width:620px){header{height:auto;padding:14px 0;flex-wrap:wrap;gap:7px}header nav{gap:6px}#mine,#saved,#tags button,.tools button{padding:7px 9px;font-size:12px}#tags,.tools{gap:6px}section{padding:24px 12px}.search input{width:0}.stars{grid-template-columns:1fr}.line{flex-wrap:wrap}#total{font-size:17px}}
